@@ -5,9 +5,9 @@ import CircularCarousel from './CircularCarousel.jsx';
 
 const MODELS = [
   {
-    id: 'shubhshree',
+    id: 'shubhashree',
     issue: '01',
-    name: 'Shubhshree',
+    name: 'Shubhashree',
     category: 'editorial',
     tag: 'EDITORIAL · COUTURE',
     city: 'Mumbai',
@@ -15,7 +15,7 @@ const MODELS = [
     headline: 'Grace in High Contrast',
     quote: 'Every silhouette is a conversation between stillness and camera flash.',
     cardBg: 'linear-gradient(160deg in oklab, rgba(255,250,255,0.88) 0%, rgba(255,203,242,0.56) 55%, rgba(236,188,253,0.62) 100%)',
-    looks: Array.from({ length: 10 }, (_, i) => `./assets/shubhshree/${i + 1}.jpg`),
+    looks: Array.from({ length: 10 }, (_, i) => `./assets/shubhashree/${i + 1}.jpg`),
     specs: [
       ['Base', 'Mumbai'],
       ['Height', '5\'7" (170 cm)'],
@@ -618,40 +618,43 @@ function ScrollExperienceSection({
         </div>
       </section>
 
-      {/* About The House Section (with Nano Banana Atelier Image) */}
-      <section id="about-section" className="mx-auto max-w-6xl px-6 pb-20">
+      {/* About The House Section (Darker Editorial Scheme + Nano Banana Atelier Image) */}
+      <section id="about-section" className="mx-auto max-w-6xl px-6 pb-16">
         <motion.div
           initial={{ opacity: 0, y: 28 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-          className="grid items-center gap-10 rounded-3xl border border-[#24112e]/15 bg-white/45 p-7 backdrop-blur-md shadow-[0_24px_60px_rgba(74,45,90,0.12)] lg:grid-cols-[0.95fr_1.05fr] sm:p-11"
+          className="grid items-center gap-10 rounded-3xl border border-[#ffcbf2]/20 p-7 text-[#fff5fb] shadow-[0_30px_75px_rgba(22,7,28,0.34)] lg:grid-cols-[0.95fr_1.05fr] sm:p-11"
+          style={{
+            background: 'linear-gradient(155deg, #16071c 0%, #24112e 55%, #1a0b24 100%)'
+          }}
         >
-          <div className="group relative overflow-hidden rounded-2xl border border-white/80 shadow-xl">
+          <div className="group relative overflow-hidden rounded-2xl border border-[#ffcbf2]/25 shadow-2xl">
             <img
               src="./assets/about-atelier.jpg"
               alt="Le TANUJ'S Atelier Still Life"
               loading="lazy"
               className="aspect-[4/3] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
             />
-            <span className="absolute bottom-3 left-3 rounded-full bg-[#16071c]/80 px-3.5 py-1 font-mono text-[10px] tracking-[0.2em] text-[#ffcbf2] uppercase backdrop-blur-md">
+            <span className="absolute bottom-3 left-3 rounded-full border border-[#ffcbf2]/25 bg-[#16071c]/85 px-3.5 py-1 font-mono text-[10px] tracking-[0.2em] text-[#ffcbf2] uppercase backdrop-blur-md">
               THE HERAM ATELIER · ISSUE 04
             </span>
           </div>
 
           <div className="space-y-5">
             <div>
-              <p className="font-mono text-[11px] tracking-[0.22em] text-[#4a2d5a] uppercase">
+              <p className="font-mono text-[11px] tracking-[0.22em] text-[#ffcbf2] uppercase">
                 06 · About The House
               </p>
-              <h2 className="mt-1.5 font-['Bodoni_Moda',serif] text-3xl font-semibold text-[#16071c] sm:text-5xl">
-                Inside <em className="italic">Le TANUJ&apos;S</em>
+              <h2 className="mt-1.5 font-['Bodoni_Moda',serif] text-3xl font-semibold text-[#fff5fb] sm:text-5xl">
+                Inside <em className="italic text-[#ffcbf2]">Le TANUJ&apos;S</em>
               </h2>
             </div>
 
-            <p className="text-sm leading-relaxed text-[#24112e] sm:text-base">
-              Founded as an intimate digital salon and couture talent showcase, <strong>THE HERAM</strong> by{' '}
-              <strong>Le TANUJ&apos;S</strong> curates expressive editorial portraits, runway presence, and bespoke
+            <p className="text-sm leading-relaxed text-[#e5d4ef] sm:text-base">
+              Founded as an intimate digital salon and couture talent showcase, <strong className="text-white">THE HERAM</strong> by{' '}
+              <strong className="text-white">Le TANUJ&apos;S</strong> curates expressive editorial portraits, runway presence, and bespoke
               campaign residencies. Every frame in Issue 04 is selected for poise, warmth, and unmistakable visual
               magnetism.
             </p>
@@ -662,9 +665,9 @@ function ScrollExperienceSection({
                 ['ARCHIVE', '35 Curated Frames'],
                 ['DESK', 'Private & Editorial']
               ].map(([k, v]) => (
-                <div key={k} className="rounded-2xl border border-[#24112e]/12 bg-white/60 px-4 py-3">
-                  <p className="font-mono text-[10px] tracking-[0.18em] text-[#4a2d5a] uppercase">{k}</p>
-                  <p className="mt-1 font-mono text-xs font-semibold text-[#16071c]">{v}</p>
+                <div key={k} className="rounded-2xl border border-[#ffcbf2]/18 bg-white/5 px-4 py-3 backdrop-blur-sm">
+                  <p className="font-mono text-[10px] tracking-[0.18em] text-[#ffcbf2] uppercase">{k}</p>
+                  <p className="mt-1 font-mono text-xs font-semibold text-[#fff5fb]">{v}</p>
                 </div>
               ))}
             </div>
@@ -912,7 +915,7 @@ export default function MagazinePortfolio({ onBackToCover }) {
   const [archiveFilter, setArchiveFilter] = useState('all');
   const [lightboxFrame, setLightboxFrame] = useState(null);
   const [selectedPackage, setSelectedPackage] = useState('editorial-day');
-  const [selectedTalent, setSelectedTalent] = useState('shubhshree');
+  const [selectedTalent, setSelectedTalent] = useState('shubhashree');
   const [bookingStatus, setBookingStatus] = useState('');
   const [shortlist, setShortlist] = useState([]);
   const [shortlistOpen, setShortlistOpen] = useState(false);
@@ -1126,7 +1129,7 @@ export default function MagazinePortfolio({ onBackToCover }) {
               Le TANUJ&apos;S
             </span>
             <span className="font-['Plus_Jakarta_Sans',sans-serif] text-xs leading-snug text-[#361845]">
-              ~ An intimate editorial showcase spotlighting Shubhshree, Avneet, Muskan, and Tanvi across 35 curated frames.
+              ~ An intimate editorial showcase spotlighting Shubhashree, Avneet, Muskan, and Tanvi across 35 curated frames.
             </span>
           </div>
 
@@ -1218,12 +1221,12 @@ export default function MagazinePortfolio({ onBackToCover }) {
 
                   <motion.button
                     type="button"
-                    aria-label="Inspect Shubhshree Hero Frame"
+                    aria-label="Inspect Shubhashree Hero Frame"
                     onClick={() => {
-                      if (heroFrontPolaroid === 'shubhshree') {
-                        const m = MODELS.find((x) => x.id === 'shubhshree');
+                      if (heroFrontPolaroid === 'shubhashree') {
+                        const m = MODELS.find((x) => x.id === 'shubhashree');
                         setLightboxFrame({
-                          id: 'hero-shubhshree',
+                          id: 'hero-shubhashree',
                           modelId: m.id,
                           modelName: m.name,
                           lookNum: 1,
@@ -1231,22 +1234,22 @@ export default function MagazinePortfolio({ onBackToCover }) {
                           src: m.looks[0]
                         });
                       } else {
-                        setHeroFrontPolaroid('shubhshree');
+                        setHeroFrontPolaroid('shubhashree');
                       }
                     }}
                     animate={{
-                      rotate: heroFrontPolaroid === 'shubhshree' ? 0 : -6,
-                      scale: heroFrontPolaroid === 'shubhshree' ? 1.04 : 0.96,
-                      y: heroFrontPolaroid === 'shubhshree' ? -6 : 6
+                      rotate: heroFrontPolaroid === 'shubhashree' ? 0 : -6,
+                      scale: heroFrontPolaroid === 'shubhashree' ? 1.04 : 0.96,
+                      y: heroFrontPolaroid === 'shubhashree' ? -6 : 6
                     }}
-                    whileHover={{ rotate: heroFrontPolaroid === 'shubhshree' ? 2 : -10, x: -8 }}
+                    whileHover={{ rotate: heroFrontPolaroid === 'shubhashree' ? 2 : -10, x: -8 }}
                     transition={{ type: 'spring', stiffness: 240, damping: 20 }}
-                    style={{ zIndex: heroFrontPolaroid === 'shubhshree' ? 15 : 5 }}
+                    style={{ zIndex: heroFrontPolaroid === 'shubhashree' ? 15 : 5 }}
                     className="absolute left-3 aspect-[3/4] w-40 cursor-pointer overflow-hidden rounded-2xl border-2 border-white/85 bg-white shadow-xl sm:w-44"
                   >
-                    <img src="./assets/shubhshree/1.jpg" alt="Shubhshree" className="h-full w-full object-cover object-[center_14%]" />
+                    <img src="./assets/shubhashree/1.jpg" alt="Shubhashree" className="h-full w-full object-cover object-[center_14%]" />
                     <span className="absolute inset-x-0 bottom-0 bg-white/85 py-1 text-center font-mono text-[10px] font-semibold tracking-[0.16em] text-[#16071c] uppercase backdrop-blur-sm">
-                      Shubhshree
+                      Shubhashree
                     </span>
                   </motion.button>
                   <motion.button
@@ -1317,7 +1320,7 @@ export default function MagazinePortfolio({ onBackToCover }) {
               <div className="ticker-track font-mono text-xs font-medium tracking-[0.26em] text-[#24112e] uppercase">
                 {[0, 1].map((dup) => (
                   <div key={dup} className="flex items-center gap-10 pr-10">
-                    <span>SHUBHSHREE</span>
+                    <span>SHUBHASHREE</span>
                     <span>✦</span>
                     <span>AVNEET</span>
                     <span>✦</span>
@@ -1776,38 +1779,38 @@ export default function MagazinePortfolio({ onBackToCover }) {
         )}
       </AnimatePresence>
 
-      <footer className="relative z-10 border-t border-[#24112e]/15 bg-white/30 backdrop-blur-md">
+      <footer className="relative z-10 border-t border-[#ffcbf2]/15 bg-[#120517] text-[#fff5fb]">
         <div className="mx-auto grid max-w-6xl gap-8 px-6 py-12 md:grid-cols-[1.1fr_0.9fr_1.1fr]">
           <div>
-            <p className="font-['Bodoni_Moda',serif] text-2xl font-bold text-[#16071c]">Le TANUJ&apos;S</p>
-            <p className="mt-2 max-w-xs text-xs leading-relaxed text-[#4a2d5a]">
+            <p className="font-['Bodoni_Moda',serif] text-2xl font-bold text-[#fff5fb]">Le TANUJ&apos;S</p>
+            <p className="mt-2 max-w-xs text-xs leading-relaxed text-[#d9c3e5]">
               THE HERAM · Issue 04 Digital Talent Salon. Curated editorial portfolios, couture lookbooks, and private bookings.
             </p>
           </div>
 
-          <div className="flex flex-col gap-2 font-mono text-xs tracking-[0.16em] text-[#24112e] uppercase">
-            <p className="mb-1 text-[10px] text-[#4a2d5a]">Navigation</p>
-            <button type="button" onClick={() => switchSubPage('editorial')} className="cursor-pointer text-left hover:underline">
+          <div className="flex flex-col gap-2 font-mono text-xs tracking-[0.16em] text-[#fff5fb] uppercase">
+            <p className="mb-1 text-[10px] text-[#ffcbf2]">Navigation</p>
+            <button type="button" onClick={() => switchSubPage('editorial')} className="cursor-pointer text-left transition-colors hover:text-[#ffcbf2]">
               Editorial
             </button>
-            <button type="button" onClick={() => switchSubPage('lookbook')} className="cursor-pointer text-left hover:underline">
+            <button type="button" onClick={() => switchSubPage('lookbook')} className="cursor-pointer text-left transition-colors hover:text-[#ffcbf2]">
               Lookbook (35)
             </button>
-            <button type="button" onClick={() => switchSubPage('campaigns')} className="cursor-pointer text-left hover:underline">
+            <button type="button" onClick={() => switchSubPage('campaigns')} className="cursor-pointer text-left transition-colors hover:text-[#ffcbf2]">
               Campaigns &amp; Booking
             </button>
             {onBackToCover && (
-              <button type="button" onClick={onBackToCover} className="cursor-pointer text-left hover:underline">
+              <button type="button" onClick={onBackToCover} className="cursor-pointer text-left transition-colors hover:text-[#ffcbf2]">
                 Back to Cover
               </button>
             )}
           </div>
 
           <div>
-            <p className="font-mono text-[10px] tracking-[0.18em] text-[#4a2d5a] uppercase">
+            <p className="font-mono text-[10px] tracking-[0.18em] text-[#ffcbf2] uppercase">
               VIP Casting Dispatch
             </p>
-            <p className="mt-1.5 text-xs text-[#24112e]">
+            <p className="mt-1.5 text-xs text-[#d9c3e5]">
               Receive private lookbook drops &amp; season availability alerts.
             </p>
             <form
@@ -1827,18 +1830,18 @@ export default function MagazinePortfolio({ onBackToCover }) {
                   if (vipJoined) setVipJoined(false);
                 }}
                 placeholder="atelier@domain.com"
-                className="w-full rounded-full border border-[#24112e]/20 bg-white/75 px-4 py-2 font-mono text-xs text-[#16071c] outline-none focus:border-[#24112e]"
+                className="w-full rounded-full border border-[#ffcbf2]/25 bg-white/10 px-4 py-2 font-mono text-xs text-[#fff5fb] placeholder-[#b99fc9] outline-none focus:border-[#ffcbf2]"
               />
               <button
                 type="submit"
-                className="shrink-0 cursor-pointer rounded-full bg-[#24112e] px-4 py-2 font-mono text-[11px] font-semibold tracking-[0.14em] text-[#ffcbf2] uppercase transition-colors hover:bg-[#4a2d5a]"
+                className="shrink-0 cursor-pointer rounded-full bg-[#ffcbf2] px-4 py-2 font-mono text-[11px] font-semibold tracking-[0.14em] text-[#16071c] uppercase transition-colors hover:bg-white"
               >
                 {vipJoined ? 'Joined ✓' : 'Join'}
               </button>
             </form>
           </div>
         </div>
-        <div className="border-t border-[#24112e]/10 py-4 text-center font-mono text-[11px] tracking-[0.18em] text-[#4a2d5a]">
+        <div className="border-t border-[#ffcbf2]/10 py-4 text-center font-mono text-[11px] tracking-[0.18em] text-[#b99fc9]">
           Le TANUJ&apos;S · ISSUE 04 · THE HERAM · ALL RIGHTS RESERVED
         </div>
       </footer>
