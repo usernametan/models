@@ -7,83 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,600;1,6..96,600;1,6..96,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./src/components/DriftWall.css?v=dw-teal-purple-7" />
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-  <script type="importmap">
-    {
-      "imports": {
-        "react": "https://esm.sh/react@19.1.0",
-        "react/jsx-runtime": "https://esm.sh/react@19.1.0/jsx-runtime",
-        "react-dom/client": "https://esm.sh/react-dom@19.1.0/client",
-        "motion/react": "https://esm.sh/motion@12.6.2/react?external=react,react-dom"
-      }
-    }
-  </script>
 </head>
 <body class="overflow-x-clip bg-[#060010] text-white antialiased">
   <div id="root"></div>
-
-  <script type="module">
-    async function loadJSXModule(url) {
-      const res = await fetch(url);
-      if (!res.ok) throw new Error(`Failed to fetch ${url}`);
-      const code = await res.text();
-      const transformed = Babel.transform(code, {
-        presets: [['react', { runtime: 'automatic' }]],
-        filename: url
-      }).code;
-      const blob = new Blob([transformed], { type: 'application/javascript' });
-      return URL.createObjectURL(blob);
-    }
-
-    async function boot() {
-      const [driftWallUrl, blurTextUrl, flowingMenuUrl, circularUrl, magazineUrl] = await Promise.all([
-        loadJSXModule('./src/components/DriftWall.jsx'),
-        loadJSXModule('./src/components/BlurText.jsx'),
-        loadJSXModule('./src/components/FlowingMenu.jsx'),
-        loadJSXModule('./src/components/CircularCarousel.jsx'),
-        loadJSXModule('./src/components/MagazinePortfolio.jsx')
-      ]);
-
-      const appRes = await fetch('./src/App.jsx');
-      let appCode = await appRes.text();
-      appCode = appCode
-        .replace("'./components/DriftWall.jsx'", `'${driftWallUrl}'`)
-        .replace("'./components/BlurText.jsx'", `'${blurTextUrl}'`)
-        .replace("'./components/MagazinePortfolio.jsx'", `'${magazineUrl}'`);
-
-      const magRes = await fetch('./src/components/MagazinePortfolio.jsx');
-      let magCode = (await magRes.text())
-        .replace("'./FlowingMenu.jsx'", `'${flowingMenuUrl}'`)
-        .replace("'./CircularCarousel.jsx'", `'${circularUrl}'`);
-      const magTransformed = Babel.transform(magCode, {
-        presets: [['react', { runtime: 'automatic' }]],
-        filename: 'MagazinePortfolio.jsx'
-      }).code;
-      const magBlobUrl = URL.createObjectURL(new Blob([magTransformed], { type: 'application/javascript' }));
-      appCode = appCode.replace(`'${magazineUrl}'`, `'${magBlobUrl}'`);
-
-      const appTransformed = Babel.transform(appCode, {
-        presets: [['react', { runtime: 'automatic' }]],
-        filename: 'App.jsx'
-      }).code;
-
-      const appBlobUrl = URL.createObjectURL(new Blob([appTransformed], { type: 'application/javascript' }));
-      const [{ default: App }, { createRoot }] = await Promise.all([
-        import(appBlobUrl),
-        import('react-dom/client')
-      ]);
-
-      createRoot(document.getElementById('root')).render(
-        Babel.transform('import React from "react";', { presets: [] }) && (await import('react')).createElement(App)
-      );
-    }
-
-    boot().catch((err) => {
-      console.error(err);
-      document.getElementById('root').innerHTML = '<pre style="padding:2rem;color:#ff8fa3">' + err.message + '</pre>';
-    });
-  </script>
+  <script type="module" src="/src/main.jsx"></script>
 </body>
 </html>
